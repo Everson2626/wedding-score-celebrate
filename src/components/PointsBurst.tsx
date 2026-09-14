@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-type Burst = { id: number; points: number; label?: string };
+type Burst = { id: number; points: number; label?: string | undefined };
 
 let counter = 0;
 const listeners = new Set<(b: Burst) => void>();

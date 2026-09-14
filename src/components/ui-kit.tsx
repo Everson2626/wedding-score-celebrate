@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function PageHeader({
@@ -30,7 +30,7 @@ export function Tile({
   children: ReactNode;
   className?: string;
   as?: "div" | "section";
-} & React.HTMLAttributes<HTMLDivElement>) {
+} & HTMLAttributes<HTMLDivElement>) {
   const Comp = as;
   return (
     <Comp className={cn("metro-tile p-5", className)} {...rest}>
