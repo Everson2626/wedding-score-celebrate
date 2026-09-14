@@ -29,7 +29,7 @@ function buildScoreEvents(): ScoreEvent[] {
   guests.forEach((user, userIndex) => {
     const total = 2 + Math.floor(seeded(userIndex + 1) * 5); // 2..6 events
     for (let i = 0; i < total; i += 1) {
-      const pick = activities[Math.floor(seeded(userIndex * 13 + i * 7 + 3) * activities.length)];
+      const pick = activities[Math.floor(seeded(userIndex * 13 + i * 7 + 3) * activities.length)]!;
       const minute = 5 + Math.floor(seeded(userIndex * 3 + i * 11 + 5) * 110);
       list.push({
         id: `se-${String(counter).padStart(3, "0")}`,
