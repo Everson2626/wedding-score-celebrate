@@ -14,7 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      party_photos: {
+        Row: {
+          created_at: string
+          event_date: string
+          id: string
+          image_path: string
+          points: number
+          scored: boolean
+          user_id: string
+          user_name: string
+        }
+        Insert: {
+          created_at?: string
+          event_date?: string
+          id: string
+          image_path: string
+          points?: number
+          scored?: boolean
+          user_id: string
+          user_name: string
+        }
+        Update: {
+          created_at?: string
+          event_date?: string
+          id?: string
+          image_path?: string
+          points?: number
+          scored?: boolean
+          user_id?: string
+          user_name?: string
+        }
+        Relationships: []
+      }
+      score_events: {
+        Row: {
+          activity_id: string
+          activity_name: string
+          created_at: string
+          event_date: string
+          id: string
+          points: number
+          type: string
+          user_id: string
+        }
+        Insert: {
+          activity_id: string
+          activity_name: string
+          created_at?: string
+          event_date?: string
+          id: string
+          points: number
+          type: string
+          user_id: string
+        }
+        Update: {
+          activity_id?: string
+          activity_name?: string
+          created_at?: string
+          event_date?: string
+          id?: string
+          points?: number
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
