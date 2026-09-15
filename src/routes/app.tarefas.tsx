@@ -49,7 +49,8 @@ function Tarefas() {
   }
 
   function complete(task: Task) {
-    const result = mockTasksService.completeTask(user!.id, task.id);
+    if (!user) return;
+    const result = mockTasksService.completeTask(user.id, task.id);
     if (!result.ok) {
       toast.error(
         result.reason === "already-done" ? "Tarefa já concluída" : "Tarefa indisponível",
