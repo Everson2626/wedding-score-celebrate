@@ -13,6 +13,17 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminFotosRouteImport } from './routes/admin.fotos'
+import { Route as AdminGravataRouteImport } from './routes/admin.gravata'
+import { Route as AdminMesasRouteImport } from './routes/admin.mesas'
+import { Route as AdminPontuacaoRouteImport } from './routes/admin.pontuacao'
+import { Route as AdminQuizRouteImport } from './routes/admin.quiz'
+import { Route as AdminRankingRouteImport } from './routes/admin.ranking'
+import { Route as AdminRegrasRouteImport } from './routes/admin.regras'
+import { Route as AdminSapatoRouteImport } from './routes/admin.sapato'
+import { Route as AdminTarefasRouteImport } from './routes/admin.tarefas'
+import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppBrincadeirasRouteImport } from './routes/app.brincadeiras'
 import { Route as AppFotosRouteImport } from './routes/app.fotos'
@@ -40,6 +51,61 @@ const EntrarRoute = EntrarRouteImport.update({
   id: '/entrar',
   path: '/entrar',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFotosRoute = AdminFotosRouteImport.update({
+  id: '/fotos',
+  path: '/fotos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGravataRoute = AdminGravataRouteImport.update({
+  id: '/gravata',
+  path: '/gravata',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMesasRoute = AdminMesasRouteImport.update({
+  id: '/mesas',
+  path: '/mesas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPontuacaoRoute = AdminPontuacaoRouteImport.update({
+  id: '/pontuacao',
+  path: '/pontuacao',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminQuizRoute = AdminQuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRankingRoute = AdminRankingRouteImport.update({
+  id: '/ranking',
+  path: '/ranking',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRegrasRoute = AdminRegrasRouteImport.update({
+  id: '/regras',
+  path: '/regras',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSapatoRoute = AdminSapatoRouteImport.update({
+  id: '/sapato',
+  path: '/sapato',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTarefasRoute = AdminTarefasRouteImport.update({
+  id: '/tarefas',
+  path: '/tarefas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
@@ -79,41 +145,73 @@ const AppTarefasRoute = AppTarefasRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/app': typeof AppRouteWithChildren
   '/entrar': typeof EntrarRoute
+  '/admin/fotos': typeof AdminFotosRoute
+  '/admin/gravata': typeof AdminGravataRoute
+  '/admin/mesas': typeof AdminMesasRoute
+  '/admin/pontuacao': typeof AdminPontuacaoRoute
+  '/admin/quiz': typeof AdminQuizRoute
+  '/admin/ranking': typeof AdminRankingRoute
+  '/admin/regras': typeof AdminRegrasRoute
+  '/admin/sapato': typeof AdminSapatoRoute
+  '/admin/tarefas': typeof AdminTarefasRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
   '/app/brincadeiras': typeof AppBrincadeirasRoute
   '/app/fotos': typeof AppFotosRoute
   '/app/qr': typeof AppQrRoute
   '/app/quiz': typeof AppQuizRoute
   '/app/ranking': typeof AppRankingRoute
   '/app/tarefas': typeof AppTarefasRoute
+  '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/entrar': typeof EntrarRoute
+  '/admin/fotos': typeof AdminFotosRoute
+  '/admin/gravata': typeof AdminGravataRoute
+  '/admin/mesas': typeof AdminMesasRoute
+  '/admin/pontuacao': typeof AdminPontuacaoRoute
+  '/admin/quiz': typeof AdminQuizRoute
+  '/admin/ranking': typeof AdminRankingRoute
+  '/admin/regras': typeof AdminRegrasRoute
+  '/admin/sapato': typeof AdminSapatoRoute
+  '/admin/tarefas': typeof AdminTarefasRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
   '/app/brincadeiras': typeof AppBrincadeirasRoute
   '/app/fotos': typeof AppFotosRoute
   '/app/qr': typeof AppQrRoute
   '/app/quiz': typeof AppQuizRoute
   '/app/ranking': typeof AppRankingRoute
   '/app/tarefas': typeof AppTarefasRoute
+  '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/app': typeof AppRouteWithChildren
   '/entrar': typeof EntrarRoute
+  '/admin/fotos': typeof AdminFotosRoute
+  '/admin/gravata': typeof AdminGravataRoute
+  '/admin/mesas': typeof AdminMesasRoute
+  '/admin/pontuacao': typeof AdminPontuacaoRoute
+  '/admin/quiz': typeof AdminQuizRoute
+  '/admin/ranking': typeof AdminRankingRoute
+  '/admin/regras': typeof AdminRegrasRoute
+  '/admin/sapato': typeof AdminSapatoRoute
+  '/admin/tarefas': typeof AdminTarefasRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
   '/app/brincadeiras': typeof AppBrincadeirasRoute
   '/app/fotos': typeof AppFotosRoute
   '/app/qr': typeof AppQrRoute
   '/app/quiz': typeof AppQuizRoute
   '/app/ranking': typeof AppRankingRoute
   '/app/tarefas': typeof AppTarefasRoute
+  '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
@@ -123,24 +221,45 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/entrar'
+    | '/admin/fotos'
+    | '/admin/gravata'
+    | '/admin/mesas'
+    | '/admin/pontuacao'
+    | '/admin/quiz'
+    | '/admin/ranking'
+    | '/admin/regras'
+    | '/admin/sapato'
+    | '/admin/tarefas'
+    | '/admin/usuarios'
     | '/app/brincadeiras'
     | '/app/fotos'
     | '/app/qr'
     | '/app/quiz'
     | '/app/ranking'
     | '/app/tarefas'
+    | '/admin/'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/entrar'
+    | '/admin/fotos'
+    | '/admin/gravata'
+    | '/admin/mesas'
+    | '/admin/pontuacao'
+    | '/admin/quiz'
+    | '/admin/ranking'
+    | '/admin/regras'
+    | '/admin/sapato'
+    | '/admin/tarefas'
+    | '/admin/usuarios'
     | '/app/brincadeiras'
     | '/app/fotos'
     | '/app/qr'
     | '/app/quiz'
     | '/app/ranking'
     | '/app/tarefas'
+    | '/admin'
     | '/app'
   id:
     | '__root__'
@@ -148,18 +267,29 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/entrar'
+    | '/admin/fotos'
+    | '/admin/gravata'
+    | '/admin/mesas'
+    | '/admin/pontuacao'
+    | '/admin/quiz'
+    | '/admin/ranking'
+    | '/admin/regras'
+    | '/admin/sapato'
+    | '/admin/tarefas'
+    | '/admin/usuarios'
     | '/app/brincadeiras'
     | '/app/fotos'
     | '/app/qr'
     | '/app/quiz'
     | '/app/ranking'
     | '/app/tarefas'
+    | '/admin/'
     | '/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AppRoute: typeof AppRouteWithChildren
   EntrarRoute: typeof EntrarRoute
 }
@@ -193,6 +323,83 @@ declare module '@tanstack/react-router' {
       fullPath: '/entrar'
       preLoaderRoute: typeof EntrarRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/fotos': {
+      id: '/admin/fotos'
+      path: '/fotos'
+      fullPath: '/admin/fotos'
+      preLoaderRoute: typeof AdminFotosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/gravata': {
+      id: '/admin/gravata'
+      path: '/gravata'
+      fullPath: '/admin/gravata'
+      preLoaderRoute: typeof AdminGravataRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/mesas': {
+      id: '/admin/mesas'
+      path: '/mesas'
+      fullPath: '/admin/mesas'
+      preLoaderRoute: typeof AdminMesasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pontuacao': {
+      id: '/admin/pontuacao'
+      path: '/pontuacao'
+      fullPath: '/admin/pontuacao'
+      preLoaderRoute: typeof AdminPontuacaoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/quiz': {
+      id: '/admin/quiz'
+      path: '/quiz'
+      fullPath: '/admin/quiz'
+      preLoaderRoute: typeof AdminQuizRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/ranking': {
+      id: '/admin/ranking'
+      path: '/ranking'
+      fullPath: '/admin/ranking'
+      preLoaderRoute: typeof AdminRankingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/regras': {
+      id: '/admin/regras'
+      path: '/regras'
+      fullPath: '/admin/regras'
+      preLoaderRoute: typeof AdminRegrasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/sapato': {
+      id: '/admin/sapato'
+      path: '/sapato'
+      fullPath: '/admin/sapato'
+      preLoaderRoute: typeof AdminSapatoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/tarefas': {
+      id: '/admin/tarefas'
+      path: '/tarefas'
+      fullPath: '/admin/tarefas'
+      preLoaderRoute: typeof AdminTarefasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/usuarios': {
+      id: '/admin/usuarios'
+      path: '/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AdminUsuariosRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/app/': {
       id: '/app/'
@@ -246,6 +453,36 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminFotosRoute: typeof AdminFotosRoute
+  AdminGravataRoute: typeof AdminGravataRoute
+  AdminMesasRoute: typeof AdminMesasRoute
+  AdminPontuacaoRoute: typeof AdminPontuacaoRoute
+  AdminQuizRoute: typeof AdminQuizRoute
+  AdminRankingRoute: typeof AdminRankingRoute
+  AdminRegrasRoute: typeof AdminRegrasRoute
+  AdminSapatoRoute: typeof AdminSapatoRoute
+  AdminTarefasRoute: typeof AdminTarefasRoute
+  AdminUsuariosRoute: typeof AdminUsuariosRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminFotosRoute: AdminFotosRoute,
+  AdminGravataRoute: AdminGravataRoute,
+  AdminMesasRoute: AdminMesasRoute,
+  AdminPontuacaoRoute: AdminPontuacaoRoute,
+  AdminQuizRoute: AdminQuizRoute,
+  AdminRankingRoute: AdminRankingRoute,
+  AdminRegrasRoute: AdminRegrasRoute,
+  AdminSapatoRoute: AdminSapatoRoute,
+  AdminTarefasRoute: AdminTarefasRoute,
+  AdminUsuariosRoute: AdminUsuariosRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface AppRouteChildren {
   AppBrincadeirasRoute: typeof AppBrincadeirasRoute
   AppFotosRoute: typeof AppFotosRoute
@@ -270,7 +507,7 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   AppRoute: AppRouteWithChildren,
   EntrarRoute: EntrarRoute,
 }
