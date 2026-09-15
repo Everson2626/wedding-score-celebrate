@@ -113,7 +113,7 @@ function Fotos() {
 
       {cameraOpen ? (
         <div className="mt-4 space-y-3">
-          <video ref={videoRef} playsInline muted className="w-full border-2 border-brand bg-black" />
+          <video ref={videoRef} playsInline muted className="w-full border-2 border-brand bg-foreground" />
           <div className="grid gap-2 sm:grid-cols-2">
             <BigButton onClick={capture}>
               <Camera className="h-5 w-5" aria-hidden /> Tirar foto

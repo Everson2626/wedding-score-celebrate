@@ -49,7 +49,8 @@ function Tarefas() {
   }
 
   function complete(task: Task) {
-    const result = mockTasksService.completeTask(user!.id, task.id);
+    if (!user) return;
+    const result = mockTasksService.completeTask(user.id, task.id);
     if (!result.ok) {
       toast.error(
         result.reason === "already-done" ? "Tarefa já concluída" : "Tarefa indisponível",
@@ -110,7 +111,7 @@ function Tarefas() {
         {tasks.map((task) => {
           const done = mockTasksService.hasCompleted(user.id, task.id);
           return (
-            <Tile key={task.id} className={done && !task.accumulative ? "opacity-70" : undefined}>
+            <Tile key={task.id} className={done && !task.accumulative ? "opacity-70" : ""}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-display text-lg font-bold">{task.name}</p>
