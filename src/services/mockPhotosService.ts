@@ -2,6 +2,7 @@ import { getState, setState } from "@/store/appStore";
 import { photoRules } from "@/data/rules";
 import type { Photo } from "@/types";
 import { mockScoreService } from "./mockScoreService";
+import { savePartyPhoto } from "./cloud.functions";
 
 export interface AddPhotoResult {
   photo: Photo;
@@ -41,6 +42,9 @@ export const mockPhotosService = {
       points: scored ? photoRules.photoPoints : 0,
     };
     setState((s) => ({ ...s, photos: [...s.photos, photo] }));
+    void savePartyPhoto({ data: photo }).catch((error) => {
+      console.error("Não foi possível salvar a foto na nuvem", error);
+    });
     if (scored) {
       mockScoreService.addScore({
         userId,
