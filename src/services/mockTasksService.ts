@@ -30,7 +30,9 @@ export const mockTasksService = {
     return getState().taskCompletions.length;
   },
   hasCompleted(userId: string, taskId: string): boolean {
-    return getState().taskCompletions.some((c) => c.userId === userId && c.taskId === taskId);
+    const state = getState();
+    return state.taskCompletions.some((c) => c.userId === userId && c.taskId === taskId)
+      || state.scoreEvents.some((event) => event.userId === userId && event.activityId === taskId && event.type === "task");
   },
   completeTask(userId: string, taskId: string): CompleteTaskResult {
     const task = this.getById(taskId);

@@ -9,8 +9,8 @@ export function syncCloudPartyState() {
     .then(({ scores, photos }) => {
       setState((state) => ({
         ...state,
-        scoreEvents: scores.length ? scores : state.scoreEvents,
-        photos: photos.length ? photos : state.photos,
+        scoreEvents: [...state.scoreEvents.filter((item) => !scores.some((cloud) => cloud.id === item.id)), ...scores],
+        photos: [...state.photos.filter((item) => !photos.some((cloud) => cloud.id === item.id)), ...photos],
       }));
     })
     .finally(() => {
