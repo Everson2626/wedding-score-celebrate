@@ -15,11 +15,14 @@ export function AdminPayment({ kind }: { kind: PaymentKind }) {
   const guests = mockUsersService.listGuests();
   const value = Number(amount.replace(",", "."));
   const points = Number.isFinite(value) ? mockPaymentService.pointsFor(kind, value) : 0;
-  const options = guests.map((g) => ({ code: g.qrCode, label: g.name, hint: mockTablesService.getById(g.tableId)?.name }));
+  const options = guests.map((g) => ({ code: g.qrCode, label: g.name, hint: mockTablesService.getById(g.tableId)?.name ?? "Sem mesa" }));
 
   function scan(code: string) {
     const found = mockUsersService.getByQrCode(code);
-    if (!found || found.role !== "guest") return toast.error("Convidado não encontrado");
+    if (!found || found.role !== "guest") {
+      toast.error("Convidado não encontrado");
+      return;
+    }
     setUser(found); setScanning(false);
   }
   function confirm() {
