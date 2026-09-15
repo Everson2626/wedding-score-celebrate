@@ -44,7 +44,7 @@ function Entrada() {
         </div>
 
         <h1 className="mt-8 font-display text-4xl font-extrabold leading-tight">
-          Ana <span className="text-brand">&</span> Léo
+          Emanuelly&nbsp;<span className="text-brand">&</span> Everson
         </h1>
         <p className="mt-3 text-lg text-muted-foreground">
           Brincadeiras, tarefas e ranking ao vivo. Some pontos pela sua mesa durante a festa.
