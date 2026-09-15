@@ -1,5 +1,6 @@
 import { getState, setState } from "@/store/appStore";
 import type { ScoreEvent, ScoreType } from "@/types";
+import { saveScoreEvent } from "./cloud.functions";
 
 let counter = 0;
 function nextId() {
@@ -46,6 +47,9 @@ export const mockScoreService = {
       type: input.type,
     };
     setState((s) => ({ ...s, scoreEvents: [...s.scoreEvents, event] }));
+    void saveScoreEvent({ data: event }).catch((error) => {
+      console.error("Não foi possível salvar a pontuação na nuvem", error);
+    });
     return event;
   },
 };

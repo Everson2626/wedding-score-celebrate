@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { hydrateFromStorage } from "../store/appStore";
 import { PointsBurstHost } from "../components/PointsBurst";
 import { Toaster } from "../components/ui/sonner";
+import { syncCloudPartyState } from "../services/cloudSync";
 
 function NotFoundComponent() {
   return (
@@ -123,6 +124,7 @@ function RootComponent() {
 
   useEffect(() => {
     hydrateFromStorage();
+    void syncCloudPartyState();
   }, []);
 
   return (
