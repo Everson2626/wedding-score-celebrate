@@ -110,7 +110,7 @@ function Tarefas() {
         {tasks.map((task) => {
           const done = mockTasksService.hasCompleted(user.id, task.id);
           return (
-            <Tile key={task.id} className={done && !task.accumulative ? "opacity-70" : undefined}>
+            <Tile key={task.id} className={done && !task.accumulative ? "opacity-70" : ""}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-display text-lg font-bold">{task.name}</p>
