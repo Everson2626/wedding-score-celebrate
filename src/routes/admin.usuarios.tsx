@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Pencil, Plus, X } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { toast } from "sonner";
 import { BigButton, PageHeader, formatPoints } from "@/components/ui-kit";
 import { mockScoreService, mockTablesService, mockUsersService } from "@/services";
