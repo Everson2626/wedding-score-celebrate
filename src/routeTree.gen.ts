@@ -14,8 +14,11 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppBrincadeirasRouteImport } from './routes/app.brincadeiras'
+import { Route as AppFotosRouteImport } from './routes/app.fotos'
+import { Route as AppQrRouteImport } from './routes/app.qr'
 import { Route as AppQuizRouteImport } from './routes/app.quiz'
 import { Route as AppRankingRouteImport } from './routes/app.ranking'
+import { Route as AppTarefasRouteImport } from './routes/app.tarefas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -42,6 +45,16 @@ const AppBrincadeirasRoute = AppBrincadeirasRouteImport.update({
   path: '/brincadeiras',
   getParentRoute: () => AppRoute,
 } as any)
+const AppFotosRoute = AppFotosRouteImport.update({
+  id: '/fotos',
+  path: '/fotos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQrRoute = AppQrRouteImport.update({
+  id: '/qr',
+  path: '/qr',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppQuizRoute = AppQuizRouteImport.update({
   id: '/quiz',
   path: '/quiz',
@@ -52,22 +65,33 @@ const AppRankingRoute = AppRankingRouteImport.update({
   path: '/ranking',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTarefasRoute = AppTarefasRouteImport.update({
+  id: '/tarefas',
+  path: '/tarefas',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/entrar': typeof EntrarRoute
   '/app/brincadeiras': typeof AppBrincadeirasRoute
+  '/app/fotos': typeof AppFotosRoute
+  '/app/qr': typeof AppQrRoute
   '/app/quiz': typeof AppQuizRoute
   '/app/ranking': typeof AppRankingRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/entrar': typeof EntrarRoute
   '/app/brincadeiras': typeof AppBrincadeirasRoute
+  '/app/fotos': typeof AppFotosRoute
+  '/app/qr': typeof AppQrRoute
   '/app/quiz': typeof AppQuizRoute
   '/app/ranking': typeof AppRankingRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
@@ -76,8 +100,11 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/entrar': typeof EntrarRoute
   '/app/brincadeiras': typeof AppBrincadeirasRoute
+  '/app/fotos': typeof AppFotosRoute
+  '/app/qr': typeof AppQrRoute
   '/app/quiz': typeof AppQuizRoute
   '/app/ranking': typeof AppRankingRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
@@ -87,16 +114,22 @@ export interface FileRouteTypes {
     | '/app'
     | '/entrar'
     | '/app/brincadeiras'
+    | '/app/fotos'
+    | '/app/qr'
     | '/app/quiz'
     | '/app/ranking'
+    | '/app/tarefas'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/entrar'
     | '/app/brincadeiras'
+    | '/app/fotos'
+    | '/app/qr'
     | '/app/quiz'
     | '/app/ranking'
+    | '/app/tarefas'
     | '/app'
   id:
     | '__root__'
@@ -104,8 +137,11 @@ export interface FileRouteTypes {
     | '/app'
     | '/entrar'
     | '/app/brincadeiras'
+    | '/app/fotos'
+    | '/app/qr'
     | '/app/quiz'
     | '/app/ranking'
+    | '/app/tarefas'
     | '/app/'
   fileRoutesById: FileRoutesById
 }
@@ -152,6 +188,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBrincadeirasRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/fotos': {
+      id: '/app/fotos'
+      path: '/fotos'
+      fullPath: '/app/fotos'
+      preLoaderRoute: typeof AppFotosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/qr': {
+      id: '/app/qr'
+      path: '/qr'
+      fullPath: '/app/qr'
+      preLoaderRoute: typeof AppQrRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/quiz': {
       id: '/app/quiz'
       path: '/quiz'
@@ -166,20 +216,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRankingRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/tarefas': {
+      id: '/app/tarefas'
+      path: '/tarefas'
+      fullPath: '/app/tarefas'
+      preLoaderRoute: typeof AppTarefasRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppBrincadeirasRoute: typeof AppBrincadeirasRoute
+  AppFotosRoute: typeof AppFotosRoute
+  AppQrRoute: typeof AppQrRoute
   AppQuizRoute: typeof AppQuizRoute
   AppRankingRoute: typeof AppRankingRoute
+  AppTarefasRoute: typeof AppTarefasRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppBrincadeirasRoute: AppBrincadeirasRoute,
+  AppFotosRoute: AppFotosRoute,
+  AppQrRoute: AppQrRoute,
   AppQuizRoute: AppQuizRoute,
   AppRankingRoute: AppRankingRoute,
+  AppTarefasRoute: AppTarefasRoute,
   AppIndexRoute: AppIndexRoute,
 }
 
