@@ -6,8 +6,8 @@
 - [x] Validar os fluxos no navegador em celular e desktop
 
 ## Persistência em nuvem
-- [ ] Ativar o Lovable Cloud e criar a estrutura de dados
-- [ ] Migrar pontuação e rankings para chamadas reais
-- [ ] Migrar fotos e arquivos para armazenamento persistente
-- [ ] Preservar os fluxos administrativos e de convidados
-- [ ] Validar os fluxos principais
+- [x] Ativar o Lovable Cloud e criar a estrutura de dados
+- [x] Migrar pontuação e rankings para chamadas reais
+- [x] Migrar fotos e arquivos para armazenamento persistente
+- [x] Preservar os fluxos administrativos e de convidados
+- [x] Validar os fluxos principais
