@@ -7,17 +7,19 @@ import { resetDemo } from "@/store/appStore";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pontuação da Festa — Casamento Ana & Léo" },
+      { title: "Pontuação da Festa — Emanuelly & Everson" },
       {
         name: "description",
         content:
           "Participe das brincadeiras do casamento, some pontos e acompanhe o ranking dos convidados e das mesas direto do celular.",
       },
-      { property: "og:title", content: "Pontuação da Festa — Casamento Ana & Léo" },
+      { property: "og:title", content: "Pontuação da Festa — Emanuelly & Everson" },
       {
         property: "og:description",
         content: "Brincadeiras, tarefas, fotos e ranking ao vivo durante a festa de casamento.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Entrada,
@@ -66,8 +68,7 @@ function Entrada() {
 
       <div className="mt-10 space-y-4">
         <p className="text-sm text-muted-foreground">
-          Protótipo de demonstração: todos os dados são simulados e ficam salvos apenas neste
-          navegador.
+          Pontuações, rankings e fotos ficam salvos para acompanhar a festa em tempo real.
         </p>
         <button
           onClick={() => resetDemo()}
